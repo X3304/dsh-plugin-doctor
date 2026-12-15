@@ -94,6 +94,7 @@ export const shippingRules = [
     severity: 'info',
     description: 'The catalog shows the README. A package that ships without one shows a bare card.',
     check(ctx) {
+      if (ctx.manifest === null) return []
       for (const file of ctx.files) {
         if (!file.includes('/') && README_FILE_RE.test(file)) {
           return ctx.isPacked(file) ? [] : [{ message: `${file} exists but is not in the published tarball`, file: 'package.json' }]

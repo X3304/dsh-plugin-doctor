@@ -102,9 +102,11 @@ export function renderPretty(report, options = {}) {
   if (infos > 0) parts.push(paint(`${infos} info`, ANSI.blue))
   if (parts.length === 0) parts.push(paint('no findings', ANSI.green, ANSI.bold))
   const timing = report.durationMs === null ? '' : paint(`  (${report.durationMs}ms, ${report.rulesExecuted} rules)`, ANSI.gray)
-  const verdict = errors === 0
-    ? paint('✔ installable', ANSI.green, ANSI.bold)
-    : paint('✖ blocking problems found', ANSI.red, ANSI.bold)
+  const verdict = report.target.manifestError !== null
+    ? paint('✖ cannot read package.json', ANSI.red, ANSI.bold)
+    : errors === 0
+      ? paint('✔ installable', ANSI.green, ANSI.bold)
+      : paint('✖ blocking problems found', ANSI.red, ANSI.bold)
   lines.push(`${verdict}  ${parts.join(paint(' · ', ANSI.dim))}${timing}`)
   return lines.join('\n')
 }

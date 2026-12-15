@@ -143,6 +143,20 @@ export const manifestRules = [
     },
   },
   {
+    id: 'manifest/bom',
+    title: 'package.json has no UTF-8 byte order mark',
+    severity: 'info',
+    description: 'Editors and shells on Windows sometimes write a BOM. Node\'s JSON loaders strip it, so the host reads the manifest, but scripts that parse package.json directly do not. The doctor strips the BOM before parsing and reports it here.',
+    check(ctx) {
+      if (ctx.manifest === null || ctx.packageJsonBom !== true) return []
+      return [{
+        message: 'package.json starts with a UTF-8 BOM (EF BB BF)',
+        file: 'package.json',
+        hint: 'Save the file as UTF-8 without BOM. Node tolerates it; many scripts that call JSON.parse on the file do not.',
+      }]
+    },
+  },
+  {
     id: 'manifest/engines-node',
     title: 'Node engine floor is declared',
     severity: 'info',

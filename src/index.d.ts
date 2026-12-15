@@ -60,6 +60,8 @@ export interface Context {
   dirSet: Set<string>
   packageJsonPath: string
   packageJsonText: string | null
+  /** True when package.json starts with a UTF-8 BOM (stripped before parsing). */
+  packageJsonBom: boolean
   manifest: Record<string, any> | null
   manifestError: string | null
   pack: {

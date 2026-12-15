@@ -117,6 +117,18 @@ test('--fix adds a missing runtime artifact to files', () => {
   }
 })
 
+test('a fatal manifest error prints a fatal verdict, not "installable"', () => {
+  const plugin = makePlugin({ 'package.json': '{ "name": ', 'README.md': '# x\n' })
+  try {
+    const result = capture([plugin.dir])
+    assert.equal(result.code, 2)
+    assert.match(result.stdout, /cannot read package\.json/)
+    assert.doesNotMatch(result.stdout, /installable/)
+  } finally {
+    plugin.cleanup()
+  }
+})
+
 test('--list-rules lists every rule id', () => {
   const result = capture(['--list-rules'])
   assert.equal(result.code, 0)

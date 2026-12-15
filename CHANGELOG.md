@@ -15,7 +15,7 @@ installed in a real DSH profile (`0.2.0-rc.2`).
 ### Added
 
 - CLI `dsh-plugin-doctor [directory]` with pretty, JSON and GitHub Actions output.
-- 42 rules across nine families: `manifest` (8), `dsh` (11), `exports` (5),
+- 43 rules across nine families: `manifest` (9), `dsh` (11), `exports` (5),
   `peers` (4), `engines` (3), `compat` (2), `icon` (3), `package` (1), `files` (5).
 - `npm pack` simulation: reconstructs the published file list from `files`,
   always-included npm files and globs, and reports runtime artifacts that the
@@ -43,10 +43,13 @@ installed in a real DSH profile (`0.2.0-rc.2`).
   stale.
 - Composite GitHub Action (`action.yml`) and a CI workflow that runs the tests on
   Node 22 and 24 and dogfoods the doctor on the reference plugin.
-- Zero runtime dependencies. 63 tests using the built-in `node:test` runner.
+- Zero runtime dependencies. 65 tests using the built-in `node:test` runner.
 
 ### Notes
 
+- `package.json` is read with a leading UTF-8 BOM stripped, and the BOM is
+  reported as `manifest/bom` (info). A manifest written by a Windows shell still
+  produces a report instead of a fatal.
 - `scripts.prepare` is reported as a warning rather than an error: npm does not
   run it for registry consumers, but it does run for git and local-file installs.
   `preinstall`, `install` and `postinstall` remain errors because they run on a

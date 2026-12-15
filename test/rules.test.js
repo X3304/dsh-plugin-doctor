@@ -147,6 +147,17 @@ test('files whitelist that drops the client bundle is a shipping error', () => {
   assert.match(issues[0].message, /client entry/)
 })
 
+test('a UTF-8 BOM in package.json is tolerated and reported as info', () => {
+  const files = cleanPlugin()
+  files['package.json'] = `\uFEFF${JSON.stringify(manifest(), null, 2)}\n`
+  const report = check(files)
+  assert.equal(report.target.hasManifest, true)
+  assert.equal(report.target.manifestError, null)
+  const issues = issuesOf(report, 'manifest/bom')
+  assert.equal(issues.length, 1)
+  assert.equal(issues[0].severity, 'info')
+})
+
 test('host mismatch against the running version is reported', () => {
   const base = manifest({ engines: { node: '>=22.12.0', dsh: '>=0.2.1-rc.5 <0.3.0' } })
   const report = check(cleanPlugin({ packageJson: base }))

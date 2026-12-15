@@ -23,7 +23,7 @@ warn  files/required-artifacts-shipped package.json
       hint: Add it (or its directory) to `files`.
       fixable: add "lib/client.js" to files (run with --fix)
 
-✖ blocking problems found  1 error · 1 warning  (11ms, 42 rules)
+✖ blocking problems found  1 error · 1 warning  (11ms, 43 rules)
 ```
 
 No runtime dependencies, no network, no telemetry. Node ≥ 22.12.
@@ -60,7 +60,7 @@ that has not been published yet.
 ## What it finds in real plugins
 
 Run against the plugins installed on the author's machine, on DSH `0.2.0-rc.2`
-(`dsh-plugin-doctor 0.1.0`, 42 rules):
+(`dsh-plugin-doctor 0.1.0`, 43 rules):
 
 | Plugin | Version | Errors | Warnings | Notable finding |
 | --- | --- | --- | --- | --- |
@@ -212,12 +212,12 @@ from. See [`src/index.d.ts`](src/index.d.ts).
 
 ## Rules
 
-All 42 rules are documented in [RULES.md](RULES.md), generated from the registry
+All 43 rules are documented in [RULES.md](RULES.md), generated from the registry
 so the reference cannot drift from the code.
 
 | Family | Count | Question it answers |
 | --- | --- | --- |
-| `manifest` | 8 | Can this package be published and listed at all? |
+| `manifest` | 9 | Can this package be published and listed at all? |
 | `dsh` | 11 | Will the host recognise, patch and mount it? |
 | `exports` | 5 | Do its entry points resolve after install? |
 | `peers` | 4 | Does it share the host's cordis / React instance? |
@@ -259,7 +259,7 @@ Being explicit about the boundary is part of the contract:
 ## Development
 
 ```bash
-npm test                 # 63 tests, no dependencies
+npm test                 # 65 tests, no dependencies
 npm run check            # run the doctor on its own reference plugin
 npm run docs:rules       # regenerate RULES.md from the registry
 npm run check:docs       # fail if RULES.md is stale

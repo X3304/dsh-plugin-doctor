@@ -20,7 +20,7 @@ warn  files/required-artifacts-shipped package.json
       hint: Add it (or its directory) to `files`.
       fixable: add "lib/client.js" to files (run with --fix)
 
-✖ blocking problems found  1 error · 1 warning  (11ms, 42 rules)
+✖ blocking problems found  1 error · 1 warning  (11ms, 43 rules)
 ```
 
 零运行时依赖、不联网、无遥测。Node ≥ 22.12。
@@ -44,7 +44,7 @@ warn  files/required-artifacts-shipped package.json
 
 ## 真实插件上的检查结果
 
-对作者机器上已安装的插件运行，宿主为 DSH `0.2.0-rc.2`（`dsh-plugin-doctor 0.1.0`，42 条规则）：
+对作者机器上已安装的插件运行，宿主为 DSH `0.2.0-rc.2`（`dsh-plugin-doctor 0.1.0`，43 条规则）：
 
 | 插件 | 版本 | error | warn | 主要发现 |
 | --- | --- | --- | --- | --- |
@@ -140,11 +140,11 @@ npx dsh-plugin-doctor . --json > doctor.json
 
 ## 规则
 
-全部 42 条规则见 [RULES.md](RULES.md)，该文件由规则注册表自动生成，不会与代码漂移。
+全部 43 条规则见 [RULES.md](RULES.md)，该文件由规则注册表自动生成，不会与代码漂移。
 
 | 规则族 | 数量 | 回答的问题 |
 | --- | --- | --- |
-| `manifest` | 8 | 这个包能否被发布、被收录？ |
+| `manifest` | 9 | 这个包能否被发布、被收录？ |
 | `dsh` | 11 | 宿主能否识别它、打上 patch、挂载它？ |
 | `exports` | 5 | 安装后各入口能否解析到？ |
 | `peers` | 4 | 它是否与宿主共用同一个 cordis / React 实例？ |
@@ -173,7 +173,7 @@ npx dsh-plugin-doctor . --json > doctor.json
 ## 开发
 
 ```bash
-npm test                 # 63 个测试，零依赖
+npm test                 # 65 个测试，零依赖
 npm run check            # 用参考插件自检
 npm run docs:rules       # 从注册表重新生成 RULES.md
 npm run check:docs       # RULES.md 过期则失败

@@ -63,7 +63,9 @@ export function createContext(directory, options = {}) {
   }
 
   const packageJsonPath = join(dir, 'package.json')
-  const packageJsonText = readTextFile(packageJsonPath)
+  const packageJsonRaw = readTextFile(packageJsonPath)
+  const packageJsonBom = typeof packageJsonRaw === 'string' && packageJsonRaw.charCodeAt(0) === 0xfeff
+  const packageJsonText = packageJsonBom ? packageJsonRaw.slice(1) : packageJsonRaw
   let manifest = null
   let manifestError = null
   if (packageJsonText === null) {
@@ -149,6 +151,7 @@ export function createContext(directory, options = {}) {
     dirSet,
     packageJsonPath,
     packageJsonText,
+    packageJsonBom,
     manifest,
     manifestError,
     pack,
