@@ -5,7 +5,7 @@
 它检查宿主和插件市场真正会看的东西——`dsh` 清单、cordis bundle patch、宿主/peer 契约、插件图标，以及 `npm publish` 实际会打包的文件集——并且是在用户**安装之前**就检查。
 
 ```console
-$ npx dsh-plugin-doctor
+$ node src/cli.js
 dsh-plugin-doctor 0.1.0
 target my-plugin@0.4.1  /home/me/my-plugin
 host   DSH 0.2.0-rc.2 (runtime)
@@ -58,16 +58,21 @@ warn  files/required-artifacts-shipped package.json
 
 ## 安装
 
+从 clone 直接跑，或在 CI 里作为 GitHub Action 使用：
+
 ```bash
-npm install --save-dev dsh-plugin-doctor
-# 或者不安装直接运行
-npx dsh-plugin-doctor .
+git clone https://github.com/X3304/dsh-plugin-doctor.git
+cd dsh-plugin-doctor
+node src/cli.js /path/to/your-plugin
 ```
+
+这个包**没有 npm 入口**：npm 上的 `dsh-plugin-doctor` 名字已被另一个不相关的项目占用，
+本 GitHub 仓库是唯一权威来源。CI 集成请用下面的 GitHub Action。
 
 ## 用法
 
 ```bash
-dsh-plugin-doctor [directory] [options]
+node src/cli.js [directory] [options]
 ```
 
 | 选项 | 作用 |
@@ -135,7 +140,7 @@ dsh-plugin-doctor [directory] [options]
 其他 CI 同样可用：
 
 ```bash
-npx dsh-plugin-doctor . --json > doctor.json
+node src/cli.js . --json > doctor.json
 ```
 
 ## 规则

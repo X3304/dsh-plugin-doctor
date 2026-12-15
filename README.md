@@ -8,7 +8,7 @@ the exact file set `npm publish` will ship — and it does it **before** a user
 installs the plugin.
 
 ```console
-$ npx dsh-plugin-doctor
+$ node src/cli.js
 dsh-plugin-doctor 0.1.0
 target my-plugin@0.4.1  /home/me/my-plugin
 host   DSH 0.2.0-rc.2 (runtime)
@@ -77,16 +77,22 @@ findings on the others are actionable.
 
 ## Install
 
+Run it from a clone, or use it in CI as a GitHub Action:
+
 ```bash
-npm install --save-dev dsh-plugin-doctor
-# or run it without installing
-npx dsh-plugin-doctor .
+git clone https://github.com/X3304/dsh-plugin-doctor.git
+cd dsh-plugin-doctor
+node src/cli.js /path/to/your-plugin
 ```
+
+There is no npm entry for this package: the `dsh-plugin-doctor` name on npm is
+already taken by an unrelated project, and this repository is the canonical
+source. See the GitHub Action below for the supported CI integration.
 
 ## Usage
 
 ```bash
-dsh-plugin-doctor [directory] [options]
+node src/cli.js [directory] [options]
 ```
 
 | Option | Effect |
@@ -159,7 +165,7 @@ The action annotates the pull request with `::error` / `::warning` lines, so a
 Any other CI works too:
 
 ```bash
-npx dsh-plugin-doctor . --json > doctor.json
+node src/cli.js . --json > doctor.json
 ```
 
 ## What the JSON report looks like
