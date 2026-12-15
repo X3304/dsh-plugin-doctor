@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: node ${{ matrix.node }} · ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Unit tests
+        run: node --test --test-isolation=none "test/*.test.js"
+      - name: Reference plugin stays clean
+        run: node src/cli.js test/fixtures/good-plugin --strict --host-version 0.2.0-rc.2
+      - name: Rules documentation is current
+        run: node scripts/build-rules-doc.mjs --check
+      - name: Rule table renders
+        run: node src/cli.js --list-rules
+
+  pack:
+    name: packaged files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Preflight the tarball with the doctor itself
+        run: node src/cli.js . --only files/* --json
+      - name: List what npm would publish
+        run: npm pack --dry-run

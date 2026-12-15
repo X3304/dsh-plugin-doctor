@@ -1,0 +1,6 @@
+# dsh bundle patch: inserts this plugin into a profile's layer stack.
+- insert:
+    - id: doctor-example
+      name: dsh-doctor-example
+      config:
+        greeting: hello

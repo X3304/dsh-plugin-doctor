@@ -1,0 +1,60 @@
+name: Rule request
+description: Propose a check the doctor does not have yet
+title: '[rule] '
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A good rule names a concrete failure it prevents: "plugin installs, then
+        does X". If you cannot name the failure, it is probably a documentation
+        change rather than a rule.
+  - type: textarea
+    id: failure
+    attributes:
+      label: The failure to prevent
+      description: What goes wrong, and at which step (install, boot, load, render, publish)
+      placeholder: |
+        The plugin publishes fine, installs fine, and never appears in Settings because
+        `files` dropped `lib/client.js`.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: A manifest fragment, a real plugin that hits it, or the host/market source that defines the contract
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity you would give it
+      options:
+        - error — the plugin provably cannot install, boot, load or publish
+        - warn — a user will probably be bitten, or it disappears from compatible hosts
+        - info — a recommendation
+    validations:
+      required: true
+  - type: dropdown
+    id: family
+    attributes:
+      label: Rule family
+      options:
+        - manifest
+        - dsh
+        - exports
+        - peers
+        - engines
+        - compat
+        - icon
+        - package
+        - files
+        - new family
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Known false-positive risk, or related rules that should stay independent

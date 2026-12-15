@@ -1,0 +1,100 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/X3304/dsh-plugin-doctor/main/schema/report.schema.json",
+  "title": "dsh-plugin-doctor report",
+  "description": "Machine-readable result of one `dsh-plugin-doctor` run. Stable across minor releases: new fields may be added, `schemaVersion` changes only on breaking shape changes.",
+  "type": "object",
+  "required": ["schemaVersion", "tool", "target", "host", "pack", "summary", "issues"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Present when the report was printed by the CLI; points at this schema."
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+" }
+      },
+      "additionalProperties": false
+    },
+    "target": {
+      "type": "object",
+      "required": ["directory", "name", "version", "hasManifest", "manifestError"],
+      "properties": {
+        "directory": { "type": "string" },
+        "name": { "type": ["string", "null"] },
+        "version": { "type": ["string", "null"] },
+        "hasManifest": { "type": "boolean" },
+        "manifestError": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "host": {
+      "type": "object",
+      "description": "Detected DeepSeek Harness version the checks were calibrated against.",
+      "required": ["version", "source"],
+      "properties": {
+        "version": { "type": ["string", "null"] },
+        "source": { "enum": ["flag", "env", "runtime", "none"] },
+        "invalid": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "pack": {
+      "type": "object",
+      "description": "Simulated `npm pack` result.",
+      "required": ["mode", "fileCount"],
+      "properties": {
+        "mode": { "enum": ["files", "all"] },
+        "fileCount": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "durationMs": { "type": ["integer", "null"] },
+    "rulesExecuted": { "type": ["integer", "null"] },
+    "summary": {
+      "type": "object",
+      "required": ["errors", "warnings", "infos", "total", "ok"],
+      "properties": {
+        "errors": { "type": "integer", "minimum": 0 },
+        "warnings": { "type": "integer", "minimum": 0 },
+        "infos": { "type": "integer", "minimum": 0 },
+        "total": { "type": "integer", "minimum": 0 },
+        "ok": { "type": "boolean", "description": "True when `errors` is 0. Use `--strict` to treat warnings as blocking." }
+      },
+      "additionalProperties": false
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule", "severity", "message", "file", "line", "hint", "fix"],
+        "properties": {
+          "rule": { "type": "string", "description": "Stable rule id, see RULES.md." },
+          "severity": { "enum": ["error", "warn", "info"] },
+          "message": { "type": "string" },
+          "file": { "type": ["string", "null"], "description": "Package-relative path the finding points at." },
+          "line": { "type": ["integer", "null"] },
+          "hint": { "type": ["string", "null"] },
+          "fix": {
+            "type": ["object", "null"],
+            "properties": {
+              "id": { "type": "string" },
+              "description": { "type": "string" },
+              "path": { "type": "string" }
+            },
+            "required": ["id", "description"],
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

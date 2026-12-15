@@ -1,0 +1,67 @@
+{
+  "name": "dsh-plugin-doctor",
+  "version": "0.1.0",
+  "description": "Offline conformance checks for DeepSeek Harness plugins: validate the dsh manifest, cordis patch, peer contracts, icon and the exact file set npm will publish — before the market rejects the install.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek",
+    "cordis",
+    "lint",
+    "doctor",
+    "conformance",
+    "manifest",
+    "plugin",
+    "ci"
+  ],
+  "homepage": "https://github.com/X3304/dsh-plugin-doctor#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/X3304/dsh-plugin-doctor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/X3304/dsh-plugin-doctor/issues"
+  },
+  "author": "X3304",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./rules": "./src/rules/index.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "dsh-plugin-doctor": "./src/cli.js"
+  },
+  "files": [
+    "src",
+    "scripts",
+    "schema",
+    "action.yml",
+    "RULES.md",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test --test-isolation=none \"test/*.test.js\"",
+    "test:watch": "node --test --test-isolation=none --watch \"test/*.test.js\"",
+    "check": "node src/cli.js test/fixtures/good-plugin --strict",
+    "docs:rules": "node scripts/build-rules-doc.mjs",
+    "check:docs": "node scripts/build-rules-doc.mjs --check",
+    "prepublishOnly": "node --test --test-isolation=none \"test/*.test.js\" && node scripts/build-rules-doc.mjs --check"
+  },
+  "dshPluginDoctor": {
+    "ignore": []
+  }
+}

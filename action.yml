@@ -1,0 +1,27 @@
+name: dsh-plugin-doctor
+description: Run offline conformance checks on a DeepSeek Harness plugin
+author: X3304
+
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  path:
+    description: Plugin package directory to check
+    required: false
+    default: '.'
+  args:
+    description: Extra CLI arguments, split on whitespace (for example "--strict --host-version 0.2.0-rc.2")
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        DOCTOR_PATH: ${{ inputs.path }}
+        DOCTOR_ARGS: ${{ inputs.args }}
+      run: |
+        node "${{ github.action_path }}/src/cli.js" "$DOCTOR_PATH" --format github $DOCTOR_ARGS

@@ -1,0 +1,120 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/X3304/dsh-plugin-doctor/main/schema/dsh-manifest.schema.json",
+  "title": "DeepSeek Harness plugin manifest",
+  "description": "The part of an npm package.json that makes a package a DSH plugin. Derived from the manifests published in the community catalog and from the host's install/verify code paths; a package is a host plugin with `dsh.bundle`, a pure-UI plugin with `dsh.client`, and both when it has both.",
+  "type": "object",
+  "required": ["name", "version", "dsh"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "npm package name; the market uses it as the plugin id."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "license": { "type": "string" },
+    "icon": {
+      "type": "string",
+      "description": "Path relative to package.json. svg, png, jpg, jpeg or webp; at most 256 KiB; must resolve inside the package. The plugin manager inlines it as a data URL."
+    },
+    "engines": {
+      "type": "object",
+      "properties": {
+        "node": { "type": "string" },
+        "dsh": {
+          "type": "string",
+          "description": "Host requirement. Preferred position; `dsh.engines.dsh` is also read by the market, with this one winning."
+        }
+      },
+      "additionalProperties": true
+    },
+    "main": { "type": "string", "description": "Host entry when `exports[\".\"]` is absent." },
+    "exports": {
+      "type": ["string", "object"],
+      "description": "Standard export map. `\".\"` is the host half, `\"./client\"` the browser half, `\"./package.json\"` lets tooling read the manifest."
+    },
+    "files": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "npm publish allowlist. Anything a runner imports at runtime must be reachable through it."
+    },
+    "peerDependencies": {
+      "type": "object",
+      "description": "Host packages (`@deepseek-ai/*`, react) must be peers, never direct dependencies.",
+      "additionalProperties": { "type": "string" }
+    },
+    "peerDependenciesMeta": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": { "optional": { "type": "boolean" } }
+      }
+    },
+    "dsh": {
+      "type": "object",
+      "properties": {
+        "bundle": {
+          "type": "object",
+          "description": "Makes the package a profile bundle: the host applies its cordis patch layer at boot.",
+          "properties": {
+            "patch": {
+              "oneOf": [
+                { "type": "string" },
+                { "type": "array", "items": { "type": "string" } }
+              ],
+              "description": "One or more `./`-relative cordis patch files. The loader also probes the conventional `cordis.patch.yml` at the package root."
+            },
+            "order": {
+              "type": "object",
+              "description": "Placement relative to sibling bundles.",
+              "properties": {
+                "before": { "type": "array", "items": { "type": "string" } },
+                "after": { "type": "array", "items": { "type": "string" } }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": true
+        },
+        "client": {
+          "type": "object",
+          "description": "Declares a browser half served from `exports[\"./client\"]`. A package with `dsh.client` but no `dsh.bundle` is a pure-UI plugin, mounted by the plugin manager outside the bundle layer.",
+          "properties": {
+            "inject": { "type": "array", "items": { "type": "string" }, "description": "Client services the half binds to, e.g. `slots`." },
+            "platform": { "const": "web" },
+            "immediately": { "type": "boolean", "description": "Load the client half before the first interaction instead of on demand." }
+          },
+          "additionalProperties": true
+        },
+        "engines": {
+          "type": "object",
+          "properties": { "dsh": { "type": "string" } },
+          "additionalProperties": true
+        },
+        "compatibility": {
+          "type": "object",
+          "properties": {
+            "dshReleases": {
+              "type": "object",
+              "description": "Per-exact-host-version evidence, shown on the plugin page.",
+              "additionalProperties": { "enum": ["compatible", "incompatible", "unknown"] }
+            }
+          },
+          "additionalProperties": true
+        },
+        "profile": {
+          "type": "object",
+          "description": "Only for profile packages, not for ordinary plugins.",
+          "properties": {
+            "bundles": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security issue
+    url: https://github.com/X3304/dsh-plugin-doctor/security/advisories/new
+    about: Report a vulnerability privately instead of opening an issue.
+  - name: DeepSeek Harness plugin development
+    url: https://github.com/X3304/dsh-plugin-doctor/blob/main/RULES.md
+    about: The full rule reference, including what each rule prevents.

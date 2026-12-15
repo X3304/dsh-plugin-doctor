@@ -1,0 +1,54 @@
+name: Bug report
+description: A crash, a wrong finding, or output that does not match the docs
+title: '[bug] '
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. A minimal package directory (or the `--json` output) makes this fixable without guesswork.
+        If a **correct** plugin is being flagged, please use the *False positive* form instead.
+  - type: input
+    id: doctor-version
+    attributes:
+      label: dsh-plugin-doctor version
+      description: Output of `dsh-plugin-doctor --version`
+    validations:
+      required: true
+  - type: input
+    id: node-version
+    attributes:
+      label: Node version
+      placeholder: '22.12.0'
+    validations:
+      required: true
+  - type: input
+    id: host-version
+    attributes:
+      label: DSH host version
+      description: From the report's `host.version` line, or "not detected"
+      placeholder: '0.2.0-rc.2'
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The exact command line you ran
+      render: shell
+      placeholder: dsh-plugin-doctor . --json
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: Which rule or output you expected, and why
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Paste the report, the stack trace, or the relevant manifest fragment
+      render: text
+    validations:
+      required: true
