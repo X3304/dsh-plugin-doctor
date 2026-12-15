@@ -47,6 +47,11 @@ installed in a real DSH profile (`0.2.0-rc.2`).
 
 ### Notes
 
+- `npm test` goes through `scripts/run-tests.mjs`, which passes the isolation
+  flag for the running Node line (`--test-isolation=none` on Node 24+,
+  `--experimental-test-isolation=none` on Node 22) and an explicit file list, so
+  the suite runs in one process on every supported version. CI covers Node 22
+  and 24.
 - `package.json` is read with a leading UTF-8 BOM stripped, and the BOM is
   reported as `manifest/bom` (info). A manifest written by a Windows shell still
   produces a report instead of a fatal.

@@ -54,12 +54,12 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test --test-isolation=none \"test/*.test.js\"",
-    "test:watch": "node --test --test-isolation=none --watch \"test/*.test.js\"",
+    "test": "node scripts/run-tests.mjs",
+    "test:watch": "node scripts/run-tests.mjs --watch",
     "check": "node src/cli.js test/fixtures/good-plugin --strict",
     "docs:rules": "node scripts/build-rules-doc.mjs",
     "check:docs": "node scripts/build-rules-doc.mjs --check",
-    "prepublishOnly": "node --test --test-isolation=none \"test/*.test.js\" && node scripts/build-rules-doc.mjs --check"
+    "prepublishOnly": "node scripts/run-tests.mjs && node scripts/build-rules-doc.mjs --check"
   },
   "dshPluginDoctor": {
     "ignore": []

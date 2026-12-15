@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - name: Unit tests
-        run: node --test --test-isolation=none "test/*.test.js"
+        run: node scripts/run-tests.mjs
       - name: Reference plugin stays clean
         run: node src/cli.js test/fixtures/good-plugin --strict --host-version 0.2.0-rc.2
       - name: Rules documentation is current
